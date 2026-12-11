@@ -1,0 +1,651 @@
+﻿=== EJ-001.c ===
+#include <stdio.h>
+/*En un taller mecanico, declare tres variables enteras llamadas x, u y val2. Solicite por teclado tres numeros 
+enteros (lectura) y almacenelos en esas variables. Calcule la suma, el producto y el promedio (expresion 
+aritmetica) usando una constante literal 3 como divisor. Asigne los resultados a variables suma, producto y 
+promedio. Muestre por pantalla (escritura) un mensaje con los tres resultados. Justifique por que promedio debe 
+ser tipo real mientras que suma y producto son enteros. Ademas del calculo principal, determine si el resultado 
+es positivo o negativo. Agregue un mensaje indicando el tipo de operacion realizada.*/
+
+void main() {
+    int x , u , val2 , suma , producto = 0;
+    float promedio = 0.0;
+    float DIVISOR = 3.0;
+
+    //Entrada
+    printf("Ingrese tres numeros enteros:\n");
+    scanf("%d %d %d", &x, &u, &val2);
+    //Proceso
+    suma = x + u + val2;
+    producto = x * u * val2;
+    promedio = suma / DIVISOR;
+    //Salida
+    printf("Suma: %d\nProducto: %d\nPromedio: %.2f\n", suma, producto, promedio);
+    if (promedio > 0)
+        printf("El promedio es positivo\n");
+    else if (promedio < 0)
+        printf("El promedio es negativo\n");
+    else
+        printf("El promedio es cero\n");
+}
+
+=== EJ-002.c ===
+#include <stdio.h>
+#include <math.h>
+
+/*En una libreria, construya un algoritmo que lea una temperatura en grados Celsius (real) por teclado. Use una 
+constante simbolica FACTOR_F = 1.8 y otra OFFSET_F = 32. Calcule la temperatura en Fahrenheit con la expresion 
+aritmetica (celsius * FACTOR_F + OFFSET_F) y asigne el resultado a fahrenheit. Muestre por pantalla un mensaje 
+del tipo 'X grados C equivalen a Y grados F'. Identifique claramente el dato de entrada y la informacion de salida. 
+Ademas del calculo principal, calcule el logaritmo en base 10 del resultado. Muestre al final los valores de todas 
+las variables auxiliares.*/
+
+void main() {
+    float FACTOR_F = 1.8; 
+    int OFFSET_F = 32;
+    float celsius, fahrenheit, logaritmo = 0.0;
+
+    //Entrada
+    printf("Ingrese los grados Celsius: ");
+    scanf("%f", &celsius);
+    //Proceso
+    fahrenheit = celsius * FACTOR_F + OFFSET_F;
+    //Salida
+    printf("%.2f grados C equivalen a %.2f grados F\n", celsius, fahrenheit);
+    if (fahrenheit > 0) {
+        logaritmo = log10(fahrenheit);
+        printf("Logaritmo base 10: %.2f\n", logaritmo);
+    } else {
+        printf("El logaritmo no esta definido para este resultado\n");
+    }
+    printf("FACTOR_F: %.2f, OFFSET_F: %.2f\n", FACTOR_F, OFFSET_F);
+}
+
+=== EJ-003.c ===
+#include <stdio.h>
+/*En una empresa de transporte, diseñe un algoritmo que calcule el area de un circulo. Declare una constante 
+simbolica PI = 3.14159 y una variable real radio. Lea el radio por teclado. Calcule el area con la expresion 
+aritmetica (PI * radio * radio) y asignela a la variable area. Muestre por pantalla el resultado con un mensaje 
+descriptivo. Justifique por que se usa constante simbolica y no un literal para PI. Ademas del calculo principal, 
+calcule el resto de una division adicional. Incluya un mensaje de confirmacion al finalizar la operacion.*/
+void main() {
+    float PI = 3.14159;
+    float radio, area = 0.0;
+    int numero, divisor, residuo = 0;
+    //Entrada
+    printf("Ingrese el radio: ");
+    scanf("%f", &radio);
+    printf("Ingrese un numero entero y un divisor: ");
+    scanf("%d %d", &numero, &divisor);
+    //Proceso y salida
+    if (radio >= 0 && divisor != 0) {
+        area = PI * radio * radio;
+        residuo = numero % divisor;
+        printf("Area del circulo: %.2f\nResiduo de la division: %d\nOperacion finalizada correctamente\n", area, residuo);
+    } else {
+        printf("Datos invalidos: radio negativo o divisor cero\n");
+    }
+}
+
+=== EJ-004.c ===
+#include <stdio.h>
+/*En una zapateria, cree un algoritmo que solicite el nombre de una persona (cadena), su año de nacimiento (entero) 
+y el año actual (entero). Use una constante simbolica MAYORIA_EDAD = 18. Calcule la edad con la expresion 
+aritmetica (año_actual - año_nacimiento) y asignela a edad. Evalúe la expresion relacional (edad >= MAYORIA_EDAD) 
+y muestre por pantalla 'X tiene Y años y es mayor/menor de edad'. Ademas, calcule el valor minimo de todas las 
+variables utilizadas. Agregue validaciones para que no haya resultados negativos.*/
+void main() {
+    int MAYORIA_EDAD = 18;
+    char nombre[50] = "";
+    int anio_nacimiento, anio_actual, edad, minimo = 0;
+    //Entrada
+    printf("Ingrese el nombre: ");
+    scanf(" %49[^\n]", nombre);
+    printf("Ingrese el año de nacimiento y el actual: ");
+    scanf("%d %d", &anio_nacimiento, &anio_actual);
+    //Proceso y salida
+    if (anio_nacimiento < 0 || anio_actual < anio_nacimiento) {
+        printf("Fechas invalidas: no se permiten edades negativas\n");
+    } else {
+        edad = anio_actual - anio_nacimiento;
+        minimo = edad;
+        if (anio_nacimiento < minimo) minimo = anio_nacimiento;
+        if (anio_actual < minimo) minimo = anio_actual;
+
+        if (edad >= MAYORIA_EDAD)
+            printf("%s tiene %d años y es mayor de edad\n", nombre, edad);
+        else
+            printf("%s tiene %d años y es menor de edad\n", nombre, edad);
+        printf("Valor minimo entre las variables numericas: %d\n", minimo);
+    }
+}
+
+=== EJ-005.c ===
+#include <stdio.h>
+/*En una cooperativa, declare una variable entera a y una constante literal entera 7. Lea a por teclado. Calcule 
+el residuo de la division (a % 7) y asigne el resultado a residuo. Evalúe la expresion logica (residuo == 0 AND 
+a > 0). Muestre por pantalla el mensaje 'Es multiplo de 7' o 'No es multiplo de 7'. Indique el tipo de dato simple 
+de cada variable usada. Ademas, determine si el resultado es par o impar (cuando aplique). Incluya mensajes 
+informativos durante la ejecucion del algoritmo.*/
+void main() {
+    int a, residuo = 0;
+    const int DIVISOR = 7;
+    //Entrada
+    printf("Ingrese un numero entero: ");
+    scanf("%d", &a);
+    //Proceso
+    residuo = a % DIVISOR;
+    //Salida
+    printf("Residuo: %d\n", residuo);
+    if (residuo == 0 && a > 0)
+        printf("Es multiplo de 7\n");
+    else
+        printf("No es multiplo de 7\n");
+
+    if (residuo % 2 == 0)
+        printf("El residuo es par\n");
+    else
+        printf("El residuo es impar\n");
+}
+
+=== EJ-051.c ===
+#include <stdio.h>
+#include <string.h>
+#include <stdbool.h>
+/*En una joyeria, diseñe un algoritmo que valide una contraseña ingresada por teclado (cadena). Use constantes 
+simbolicas MIN_LONGITUD = 8, MAX_LONGITUD = 20, REQUIERE_MAYUS = 1, REQUIERE_DIGITO = 1. Evalúe la expresion 
+logica compuesta: (longitud(contraseña) >= MIN_LONGITUD AND longitud(contraseña) <= MAX_LONGITUD AND 
+contiene_mayuscula(contraseña) == REQUIERE_MAYUS AND contiene_digito(contraseña) == REQUIERE_DIGITO). Asigne el 
+resultado a una variable booleana es_valida. Muestre por pantalla mensajes indicando que criterios se cumplieron. 
+Identifique cada tipo de dato simple utilizado. Ademas, calcule el valor minimo de todas las variables utilizadas. 
+Identifique explicitamente los datos de entrada y la informacion de salida.*/
+void main() {
+    const int MIN_LONGITUD = 8;
+    const int MAX_LONGITUD = 20;
+    const int REQUIERE_MAYUS = 1;
+    const int REQUIERE_DIGITO = 1;
+    char contrasena[101] = "";
+    int longitud, tiene_mayus, tiene_digito, minimo;
+    bool es_valida = false;
+
+    // Entrada
+    printf("Ingrese la contrasena: ");
+    scanf("%100s", contrasena);
+
+    // Proceso
+    longitud = strlen(contrasena);
+    if (strpbrk(contrasena, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") != NULL)
+        tiene_mayus = 1;
+    if (strpbrk(contrasena, "0123456789") != NULL)
+        tiene_digito = 1;
+    if (longitud >= MIN_LONGITUD && longitud <= MAX_LONGITUD &&
+        tiene_mayus == REQUIERE_MAYUS && tiene_digito == REQUIERE_DIGITO)
+        es_valida = true;
+    minimo = longitud;
+    if (tiene_mayus < minimo) minimo = tiene_mayus;
+    if (tiene_digito < minimo) minimo = tiene_digito;
+    if (es_valida < minimo) minimo = es_valida;
+
+    // Salida
+    if (longitud >= MIN_LONGITUD)
+        printf("Longitud minima: Cumple\n");
+    else
+        printf("Longitud minima: No cumple\n");
+
+    if (longitud <= MAX_LONGITUD)
+        printf("Longitud maxima: Cumple\n");
+    else
+        printf("Longitud maxima: No cumple\n");
+
+    if (tiene_mayus == 1)
+        printf("Mayuscula: Cumple\n");
+    else
+        printf("Mayuscula: No cumple\n");
+
+    if (tiene_digito == 1)
+        printf("Digito: Cumple\n");
+    else
+        printf("Digito: No cumple\n");
+
+    if (es_valida)
+        printf("Contrasena: Valida\n");
+    else
+        printf("Contrasena: No valida\n");
+
+    printf("Minimo numerico: %d\n", minimo);
+}
+
+=== EJ-052.c ===
+#include <stdio.h>
+/*En una empresa de transporte, construya un algoritmo que simule una calculadora. Lea dos numeros reales n y r, y 
+un operador aritmetico (caracter): '+', '-', '*', '/'. Use expresiones relacionales para seleccionar la operacion. 
+Valide division por cero con la expresion logica (operador == '/' AND r == 0.0). Asigne el resultado a una variable 
+real resultado. Use constantes literales para los operadores. Muestre por pantalla la operacion completa y el 
+resultado. Ademas, calcule el valor minimo de todas las variables utilizadas. Asegurese de inicializar todas las 
+variables antes de usarlas.*/
+void main() {
+    float n, r, resultado, minimo = 0.0;
+    const char SUMA = '+';
+    const char RESTA = '-';
+    const char MULTIPLICACION = '*';
+    const char DIVISION = '/';
+    char operador = 0;
+    //Entrada
+    printf("Ingrese n, r y el operador (+, -, *, /): ");
+    scanf("%f %f %c", &n, &r, &operador);
+    //Proceso y salida
+    if (operador == DIVISION && r == 0.0) {
+        printf("No se puede dividir entre cero\n");
+    } else if (operador != SUMA && operador != RESTA &&
+               operador != MULTIPLICACION && operador != DIVISION) {
+        printf("Operador no valido\n");
+    } else {
+        if (operador == SUMA) resultado = n + r;
+        else if (operador == RESTA) resultado = n - r;
+        else if (operador == MULTIPLICACION) resultado = n * r;
+        else resultado = n / r;
+
+        minimo = n;
+        if (r < minimo) minimo = r;
+        if (resultado < minimo) minimo = resultado;
+
+        printf("Operacion: %.2f %c %.2f = %.2f\nMinimo numerico: %.2f\n",
+               n, operador, r, resultado, minimo);
+    }
+}
+
+=== EJ-053.c ===
+#include <stdio.h>
+/*En un cine, diseñe un algoritmo que lea una nota (real entre 0 y 100) y la convierta a letra segun escala: A 
+(90-100), B (80-89), C (70-79), D (60-69), F (0-59). Use constantes simbolicas para los limites. Evalúe las 
+expresiones logicas relacionales para asignar la letra correspondiente a una variable de tipo caracter llamada 
+calificacion. Asigne tambien el mensaje descriptivo a una variable cadena. Muestre por pantalla la nota y la letra. 
+Ademas, calcule el valor minimo de todas las variables utilizadas. Incluya una variable auxiliar para llevar un 
+contador de operaciones.*/
+void main() {
+    const float LIMITE_A = 90; 
+    const float LIMITE_B = 80;
+    const float LIMITE_C = 70;
+    const float LIMITE_D = 60;
+    const float MIN_NOTA = 0; 
+    const float MAX_NOTA = 100;
+    float nota, minimo = 0.0;
+    int contador = 0;
+    char calificacion = ' ';
+    const char *mensaje = "";
+    //Entrada
+    printf("Ingrese la nota (0 a 100): ");
+    scanf("%f", &nota);
+    //Proceso y salida
+    contador++;
+    if (nota < MIN_NOTA || nota > MAX_NOTA) {
+        printf("Nota fuera del rango 0 a 100\n");
+    } else {
+        if (nota >= LIMITE_A) { calificacion = 'A'; mensaje = "Excelente"; }
+        else if (nota >= LIMITE_B) { calificacion = 'B'; mensaje = "Muy bueno"; }
+        else if (nota >= LIMITE_C) { calificacion = 'C'; mensaje = "Bueno"; }
+        else if (nota >= LIMITE_D) { calificacion = 'D'; mensaje = "Regular"; }
+        else { calificacion = 'F'; mensaje = "Insuficiente"; }
+        contador++;
+        minimo = nota;
+        if (contador < minimo) minimo = contador;
+        printf("Nota: %.2f\nCalificacion: %c\nMensaje: %s\n", nota, calificacion, mensaje);
+        printf("Minimo numerico: %.2f\nOperaciones: %d\n", minimo, contador);
+    }
+}
+
+=== EJ-054.c ===
+#include <stdio.h>
+/*En una zapateria, cree un algoritmo que lea el peso (real, kg) y la altura (real, m). Use constantes simbolicas 
+BAJO_PESO = 18.5, NORMAL_MAX = 24.9, SOBREPESO_MAX = 29.9, OBESIDAD_MAX = 34.9, OBESIDAD_SEVERA = 39.9. Calcule el 
+IMC con (peso / (altura * altura)). Use expresiones logicas relacionales para clasificar en una de 6 categorias. 
+Asigne la categoria como cadena a una variable. Muestre por pantalla el IMC y la categoria. Ademas, calcule el 
+valor minimo de todas las variables utilizadas. Agregue al final un resumen de los datos ingresados.*/
+void main() {
+    const float BAJO_PESO = 18.5; 
+    const float NORMAL_MAX = 24.9; 
+    const float SOBREPESO_MAX = 29.9;
+    const float OBESIDAD_MAX = 34.9; 
+    const float OBESIDAD_SEVERA = 39.9;
+    float peso, altura, imc, minimo = 0.0;
+    const char *categoria = "";
+    //Entrada
+    printf("Ingrese peso (kg) y altura (m): ");
+    scanf("%f %f", &peso, &altura);
+    //Proceso y salida
+    if (peso > 0 && altura > 0) {
+        imc = peso / (altura * altura);
+        if (imc < BAJO_PESO) categoria = "Bajo peso";
+        else if (imc <= NORMAL_MAX) categoria = "Normal";
+        else if (imc <= SOBREPESO_MAX) categoria = "Sobrepeso";
+        else if (imc <= OBESIDAD_MAX) categoria = "Obesidad";
+        else if (imc <= OBESIDAD_SEVERA) categoria = "Obesidad severa";
+        else categoria = "Obesidad extrema";
+        minimo = peso;
+        if (altura < minimo) minimo = altura;
+        if (imc < minimo) minimo = imc;
+        printf("IMC: %.2f\nCategoria: %s\nMinimo numerico: %.2f\n", imc, categoria, minimo);
+    } else {
+        printf("Peso y altura deben ser positivos\n");
+    }
+    printf("Resumen: peso %.2f kg, altura %.2f m\n", peso, altura);
+}
+
+=== EJ-055.c ===
+#include <stdio.h>
+#include <stdbool.h>
+/*En una jugueteria, diseñe un algoritmo que lea un numero entero de 3 cifras por teclado. Use constantes literales 
+10 y 100 con operadores division entera y modulo para extraer las centenas, decenas y unidades. Asignelas a 
+variables c, d, u. Construya el numero invertido con la expresion aritmetica (u * 100 + d * 10 + c). Evalúe la 
+expresion logica (numero == invertido) para determinar si es capicua. Muestre por pantalla el numero, el invertido 
+y si es capicua. Ademas, calcule el valor minimo de todas las variables utilizadas. Asegurese de que las expresiones 
+logicas esten bien parentizadas.*/
+void main() {
+    int numero, c, d, u, invertido, minimo = 0;
+    const int CIEN = 100; 
+    const int DIEZ = 10;
+    bool es_capicua = false;
+    //Entrada
+    printf("Ingrese un numero entero de 3 cifras: ");
+    scanf("%d", &numero);
+    //Proceso y salida
+    if (numero >= 100 && numero <= 999) {
+        c = numero / CIEN;
+        d = (numero / DIEZ) % DIEZ;
+        u = numero % DIEZ;
+        invertido = u * CIEN + d * DIEZ + c;
+        es_capicua = (numero == invertido);
+        minimo = numero;
+        if (invertido < minimo) minimo = invertido;
+        if (c < minimo) minimo = c;
+        if (d < minimo) minimo = d;
+        if (u < minimo) minimo = u;
+        printf("Numero: %d\nInvertido: %03d\n", numero, invertido);
+        printf("Capicua: %s\nMinimo numerico: %d\n",
+               es_capicua ? "Si" : "No", minimo);
+    } else {
+        printf("El numero debe tener 3 cifras positivas\n");
+    }
+}
+
+=== EJ-101.c ===
+#include <stdio.h>
+/*En una universidad, diseñe un algoritmo que lea dos numeros reales por teclado. Use la constante literal 2 como 
+divisor. Calcule el promedio con la expresion aritmetica ((num1 + num2) / 2) y asignelo a promedio. Evalúe la 
+expresion relacional (promedio > 0). Muestre por pantalla el promedio calculado. Identifique el tipo de dato de 
+cada variable. Adicionalmente, calcule la potencia del resultado elevado a la 4. Incluya una seccion que explique 
+brevemente el proposito del algoritmo.*/
+void main() {
+    float numero1, numero2, promedio, potencia = 0.0;
+    const int DIVISOR = 2;
+    //Entrada
+    printf("Ingrese dos numeros reales: ");
+    scanf("%f %f", &numero1, &numero2);
+    //Proceso
+    promedio = (numero1 + numero2) / DIVISOR;
+    potencia = promedio * promedio * promedio * promedio;
+    //Salida
+    printf("Promedio: %.2f\n", promedio);
+    if (promedio > 0)
+        printf("El promedio es positivo\n");
+    else if (promedio < 0)
+        printf("El promedio es negativo\n");
+    else
+        printf("El promedio es neutro\n");
+    printf("Potencia cuarta: %.2f\n", potencia);
+}
+
+=== EJ-102.c ===
+#include <stdio.h>
+/*En una tienda de electronica, cree un algoritmo que lea dos numeros enteros z y s por teclado. Evalúe la expresion 
+logica (s != 0) para evitar division por cero. Calcule el cociente entero con (z / s) y el residuo con (z % s). 
+Asigne los resultados a cociente y residuo. Muestre por pantalla ambos valores. Adicionalmente, calcule la 
+diferencia entre el resultado y el promedio. Muestre al inicio una lista de las variables que se utilizaran.*/
+void main() {
+    int z, s, cociente, residuo = 0;
+    float promedio, diferencia = 0.0;
+    const int DIVISOR = 2.0;
+    //Entrada
+    printf("Ingrese dos numeros enteros: ");
+    scanf("%d %d", &z, &s);
+    //Proceso y salida
+    if (s != 0) {
+        cociente = z / s;
+        residuo = z % s;
+        promedio = (z + s) / DIVISOR;
+        diferencia = cociente - promedio;
+        printf("Cociente: %d\nResiduo: %d\nPromedio: %.2f\nDiferencia: %.2f\n", cociente, residuo, promedio, diferencia);
+    } else {
+        printf("No se puede dividir entre cero\n");
+    }
+}
+
+=== EJ-103.c ===
+#include <stdio.h>
+#include <stdbool.h>
+/*En un gimnasio, construya un algoritmo que lea un numero entero a por teclado. Use constantes literales 2 y a-1 
+como rango. Evalúe las expresiones logicas (a > 1) y (no existe ningun divisor en el rango [2, a-1]). Asigne el 
+resultado booleano a es_primo. Muestre por pantalla si el numero es primo o no. Identifique el tipo de dato de 
+cada variable. Adicionalmente, calcule el porcentaje del resultado respecto a un valor de referencia. Justifique 
+el tipo de dato simple elegido para cada variable.*/
+void main() {
+    int num;
+    bool es_primo = true;
+    float ref, porct = 0;
+    const int INICIO = 2;
+    // Entrada
+    printf("Ingrese un numero entero: ");
+    scanf("%d", &num);
+    const int FIN = num - 1;
+    printf("Ingrese la referencia: ");
+    scanf("%f", &ref);
+    // Proceso
+    if (num > 1000) {
+        printf("Numero fuera del rango permitido\n");
+    } else { 
+        if (num <= 1) es_primo = false;
+        if (FIN >= INICIO && num % INICIO == 0) es_primo = false;
+        if (FIN >= 3 && num % 3 == 0) es_primo = false;
+        if (FIN >= 5 && num % 5 == 0) es_primo = false;
+        if (FIN >= 7 && num % 7 == 0) es_primo = false;
+        if (FIN >= 11 && num % 11 == 0) es_primo = false;
+        if (FIN >= 13 && num % 13 == 0) es_primo = false;
+        if (FIN >= 17 && num % 17 == 0) es_primo = false;
+        if (FIN >= 19 && num % 19 == 0) es_primo = false;
+        if (FIN >= 23 && num % 23 == 0) es_primo = false;
+        if (FIN >= 29 && num % 29 == 0) es_primo = false;
+        if (FIN >= 31 && num % 31 == 0) es_primo = false;
+
+        // Salida
+        if (es_primo)
+            printf("Es primo\n");
+        else
+            printf("No es primo\n");
+
+        if (ref > 0) {
+            porct = num * 100.0 / ref;
+            printf("Porcentaje: %.2f%%\n", porct);
+        } else {
+            printf("Referencia no valida\n");
+        }
+    }
+}
+
+=== EJ-104.c ===
+#include <stdio.h>
+/*En una floreria, diseñe un algoritmo que lea el capital (real), la tasa de interes anual (real) y el tiempo en 
+años (entero). Use la constante literal 100. Calcule el interes con la expresion aritmetica (capital * tasa * 
+tiempo / 100) y el monto total con (capital + interes). Asigne los resultados a interes_generado y monto_total. 
+Muestre por pantalla el desglose. Adicionalmente, redondee el resultado a 2 decimales. Agregue una validacion para 
+asegurar que los datos sean positivos.*/
+void main() {
+    const int PORCENTAJE = 100;
+    float capital, tasa, interes_generado, monto_total = 0.0;
+    int tiempo = 0;
+    //Entrada
+    printf("Ingrese capital, tasa anual y tiempo: ");
+    scanf("%f %f %d", &capital, &tasa, &tiempo);
+    //Proceso y salida
+    if (capital > 0 && tasa > 0 && tiempo > 0) {
+        interes_generado = capital * tasa * tiempo / PORCENTAJE;
+        monto_total = capital + interes_generado;
+        printf("Capital: %.2f\nInteres generado: %.2f\nMonto total: %.2f\n", capital, interes_generado, monto_total);
+    } else {
+        printf("Los datos deben ser positivos\n");
+    }
+}
+
+=== EJ-105.c ===
+#include <stdio.h>
+/*En un hotel, cree un algoritmo que lea tres calificaciones (reales) de un estudiante. Use la constante literal 2 
+como divisor. Identifique la menor con expresiones relacionales. Calcule el promedio de las dos mejores con la 
+expresion aritmetica ((suma_total - menor) / 2). Asignelo a promedio. Muestre por pantalla el promedio final. 
+Adicionalmente, calcule el resultado divido entre una constante simbolica. Verifique que las constantes esten 
+declaradas al inicio del algoritmo.*/
+void main() {
+    const float DIVISOR = 2.0;
+    float nota1, nota2, nota3, suma_total, menor, promedio, resultado_dividido;
+    //Entrada
+    printf("Ingrese tres calificaciones: ");
+    scanf("%f %f %f", &nota1, &nota2, &nota3);
+    //Proceso
+    suma_total = nota1 + nota2 + nota3;
+    menor = nota1;
+    if (nota2 < menor)
+        menor = nota2;
+    if (nota3 < menor)
+        menor = nota3;
+    promedio = (suma_total - menor) / 2;
+    resultado_dividido = promedio / DIVISOR;
+    //Salida
+    printf("Menor nota: %.2f\nPromedio final: %.2f\nResultado dividido: %.2f\n", menor, promedio, resultado_dividido);
+}
+
+=== EJ-201.c ===
+#include <stdio.h>
+/*En una tienda de ropa, construya un algoritmo que lea el largo, ancho y alto (tres reales) de un prisma rectangular. 
+Calcule el volumen con la expresion aritmetica (largo * ancho * alto) y asignelo a volumen. Evalúe la expresion 
+logica (largo > 0 AND ancho > 0 AND alto > 0). Muestre por pantalla el volumen del prisma. Ademas del calculo 
+principal, multiplique el resultado por 1.5 como bono. Incluya una variable auxiliar para llevar un contador de 
+operaciones.*/
+void main() {
+    float largo, ancho, alto, volumen, bono = 0.0;
+    const float BONO = 1.5;
+    int contador = 0;
+    //Entrada
+    printf("Ingrese largo, ancho y alto: ");
+    scanf("%f %f %f", &largo, &ancho, &alto);
+    //Proceso
+    if (largo > 0 && ancho > 0 && alto > 0) {
+        volumen = largo * ancho * alto;
+        contador = contador + 1;
+        bono = volumen * BONO;
+        contador = contador + 1;
+        printf("Volumen: %.2f\nBono: %.2f\nOperaciones: %d\n", volumen, bono, contador);
+    } else {
+        printf("Las medidas deben ser positivas\n");
+    }
+}
+
+=== EJ-202.c ===
+#include <stdio.h>
+/*En un taller mecanico, diseñe un algoritmo que lea tres numeros enteros z, s y val1 por teclado. Use la 
+constante literal 3 como divisor. Calcule el promedio con la expresion aritmetica ((z + s + val1) / 3) y 
+asignelo a promedio. Evalúe la expresion logica (promedio > 0). Muestre por pantalla el promedio. Ademas del 
+calculo principal, calcule el resultado elevado al cubo. Asegurese de que las expresiones logicas esten bien 
+parentizadas.*/
+void main() {
+    int z, s, val1 = 0;
+    float promedio, cubo = 0.0;
+    const float DIVISOR = 3.0;
+    //Entrada
+    printf("Ingrese tres numeros enteros: ");
+    scanf("%d %d %d", &z, &s, &val1);
+    //Proceso
+    promedio = (z + s + val1) / DIVISOR;
+    cubo = promedio * promedio * promedio;
+    printf("Promedio: %.2f\n", promedio);
+    if (promedio > 0)
+        printf("El promedio es positivo\n");
+    else
+        printf("El promedio es negativo\n");
+    printf("Promedio al cubo: %.2f\n", cubo);
+}
+
+=== EJ-203.c ===
+#include <stdio.h>
+/*En una libreria, cree un algoritmo que lea un monto en soles (real). Use una constante simbolica TASA_CAMBIO = 
+0.027. Calcule el equivalente en dolares con la expresion aritmetica (soles * TASA_CAMBIO) y asignelo a dolares. 
+Evalúe la expresion relacional (dolares > 0). Muestre por pantalla 'X soles equivalen a Y dolares'. Ademas del 
+calculo principal, calcule el producto del resultado por PI. Asegurese de inicializar todas las variables antes 
+de usarlas.*/
+void main() {
+    const float TASA_CAMBIO = 0.27;
+    const float PI = 3.14159;
+    float soles, dolares, producto = 0.0;
+    //Entrada
+    printf("Ingrese el monto en soles: ");
+    scanf("%f", &soles);
+    dolares = soles * TASA_CAMBIO;
+    producto = dolares * PI;
+    //Salida
+    printf("%.2f soles equivalen a %.2f dolares\n", soles, dolares);
+    if (dolares > 0)
+        printf("El resultado es positivo\n");
+    else
+        printf("El resultado es negativo\n");
+    printf("Producto por PI: %.2f\n", producto);
+}
+
+=== EJ-204.c ===
+#include <stdio.h>
+/*En una empresa de transporte, construya un algoritmo que lea el radio (real) y el angulo (real, en grados) de un 
+sector circular. Use constantes simbolicas PI = 3.14159 y FACTOR = 360. Calcule el area con la expresion aritmetica 
+((PI * radio * radio * angulo) / FACTOR) y asignela a area_sector. Evalúe la expresion logica (radio > 0 AND 
+angulo > 0). Muestre por pantalla el area del sector. Ademas, calcule el cuadrado del resultado principal. 
+Agregue al final un resumen de los datos ingresados.*/
+void main() {
+    const float PI = 3.14159;
+    const float FACTOR = 360;
+    float radio, angulo, area_sector, cuadrado = 0.0;
+    //Entrada
+    printf("Ingrese radio y angulo en grados: ");
+    scanf("%f %f", &radio, &angulo);
+    //salida
+    if (radio > 0 && angulo > 0) {
+        area_sector = (PI * radio * radio * angulo) / FACTOR;
+        cuadrado = area_sector * area_sector;
+        printf("Area del sector: %.2f\nCuadrado del area: %.2f\n", area_sector, cuadrado);
+        printf("Datos: radio %.2f, angulo %.2f grados\n", radio, angulo);
+    } else {
+        printf("Radio y angulo deben ser positivos\n");
+        printf("Datos: radio %.2f, angulo %.2f grados\n", radio, angulo);
+    }
+}
+
+=== EJ-205.c ===
+#include <stdio.h>
+#include <stdlib.h>
+/*En una zapateria, diseñe un algoritmo que lea un numero entero n por teclado. Use la constante literal 2. Evalúe 
+las expresiones logicas (n > 0) y (n % 2 == 0). Asigne el resultado de combinarlas con AND a una variable 
+es_par_positivo. Muestre por pantalla si el numero es par y positivo. Ademas, calcule el valor absoluto de la 
+diferencia entre dos resultados. Identifique explicitamente los datos de entrada y la informacion de salida.*/
+void main() {
+    const int DIVISOR = 2;
+    int n, positivo, par, es_par_positivo, diferencia = 0;
+    //Entrada
+    printf("Ingrese un numero entero: ");
+    scanf("%d", &n);
+    //Proceso
+    positivo = (n > 0);
+    par = (n % DIVISOR == 0);
+    es_par_positivo = positivo && par;
+    diferencia = abs(positivo - par);
+    //Salida
+    if (es_par_positivo)
+        printf("El numero es par y positivo\n");
+    else
+        printf("El numero no es par y positivo\n");
+    printf("Diferencia absoluta: %d\n", diferencia);
+}
+
